@@ -47,6 +47,8 @@ module.exports = {
   }
 };
 ```
+3. Create the site: `node scripts/initSite`
+4. (Optional) Create an user: `node scripts/createUser`
 
 ### Contents
 You can add contents in different table. `viewers` is an array of roles that specified the roles that can read the content, if `guest` role is specified, this allow not authenticated users. 
