@@ -1,0 +1,65 @@
+1. Create the file `sites.js` in root
+2. Past in the file
+```
+module.exports = {
+  localhost: {
+    bucketName: 'testLocalhost', // bucket name used for uploads
+    dbPrefix: 'localhost_', // use a prefix to have different tables based on site
+    tokenSecret: 'testlocalhost', // jwt token secret
+    users: { // extra fields allowed for user informations
+      fields: ['fullname']
+    },
+    contents: { // contents informations
+      post: { // content type
+        table: 'contents', // table name in dynamo
+        fields: ['contentText', 'title'], // extra fields allowed to get in body for extra informations
+        creators: ['user', 'admin'], // allowed creators
+        editors: ['admin'], // allowed editors
+        viewers: ['guest', 'admin'] // allowed viewers
+      }
+    },
+    registration: true, // if it's true, enable registration
+    validators: { // validators used for request validation
+      'login': {
+        properties: {
+          email: { format: 'email' }
+        }
+      },
+      'registration': {
+        properties: {
+          email: { format: 'email' },
+          password: { type: 'string' }
+        }
+      },
+      'content-add': {
+        properties: {
+          contentText: { type: 'string' },
+          title: { type: 'string' }
+        }
+      },
+      'content-update': {
+        properties: {
+          contentText: { type: 'string' },
+          title: { type: 'string' }
+        }
+      }
+    }
+  }
+};
+```
+
+### Contents
+You can add contents in different table. `viewers` is an array of roles that specified the roles that can read the content, if `guest` role is specified, this allow not authenticated users. 
+`creators` if an array of roles that can write the content. `editors` is used to define which group can edit the contents, if the group is not defined, only creator can edit it.
+In the example above it's defined a post content that use the table `contents` in dynamodb. It allow in the request the extra fields: 'contentText', 'title'. Only some group can edit the contents, but all can see them.
+
+### Validation
+Validations use [ajv](https://github.com/epoberezkin/ajv), you can add validators on sites.js, then add in your code: 
+```
+...
+validation(ref, data)
+...
+```
+Where ref is the object key and data is body or params.
+For each contents, in definitions there's a `fields` value, an array with the fields in body that must insert in dynamo.
+For example, above there's the validation for registration, login and contents POST api
