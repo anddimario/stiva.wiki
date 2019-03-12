@@ -1,2 +1,0 @@
-- FE login/registration: http://jasonwatmore.com/post/2018/07/14/vue-vuex-user-registration-and-login-tutorial-example
-- Upload: https://github.com/kfei/vue-s3-dropzone
