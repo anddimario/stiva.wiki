@@ -17,7 +17,7 @@ module.exports = {
         editors: ['admin'], // allowed editors
         viewers: ['guest', 'admin'], // allowed viewers
         allowFilters: true, // allow filter in contents list
-        projection: 'title, contentText' // projection fields for contents list
+        projection: ', title, contentText' // projection fields for contents list
       }
     },
     registration: true, // if it's true, enable registration
@@ -52,12 +52,19 @@ module.exports = {
 3. Create the site: `node scripts/initSite`
 4. (Optional) Create an user: `node scripts/createUser`
 
-### Contents
+## Contents
 You can add contents in different table. `viewers` is an array of roles that specified the roles that can read the content, if `guest` role is specified, this allow not authenticated users. 
 `creators` if an array of roles that can write the content. `editors` is used to define which group can edit the contents, if the group is not defined, only creator can edit it.
 In the example above it's defined a post content that use the table `contents` in dynamodb. It allow in the request the extra fields: 'contentText', 'title'. Only some group can edit the contents, but all can see them.
 
-### Validation
+### List filters and projection
+- `allowFilters`: if true, you can pass in request params a `filters_expression` and a `filters_values` based on [dynamodb filters](https://docs.aws.amazon.com/en_us/amazondynamodb/latest/developerguide/Expressions.OperatorsAndFunctions.html), an example:
+```
+curl -H "Authorization: Bearer MY_TOKEN" -H "X-SLSMU-SITE: localhost" "http://localhost:3000/contents?type=get&filters_expression='contentType=:contentType'&filters_values={':contentType':'post'}"
+```
+- `projection`: by default only id, createdAt and creator are returned from contents list, you can add here a list of fields that must be returned
+
+## Validation
 Validations use [ajv](https://github.com/epoberezkin/ajv), you can add validators on sites.js, then add in your code: 
 ```
 ...
