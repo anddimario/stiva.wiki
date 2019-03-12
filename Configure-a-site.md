@@ -60,7 +60,7 @@ In the example above it's defined a post content that use the table `contents` i
 ### List filters and projection
 - `allowFilters`: if true, you can pass in request params a `filters_expression` and a `filters_values` based on [dynamodb filters](https://docs.aws.amazon.com/en_us/amazondynamodb/latest/developerguide/Expressions.OperatorsAndFunctions.html), an example:
 ```
-curl -H "Authorization: Bearer MY_TOKEN" -H "X-SLSMU-SITE: localhost" "http://localhost:3000/contents?type=get&filters_expression='contentType=:contentType'&filters_values={':contentType':'post'}"
+curl -H "Authorization: Bearer MY_TOKEN" -H "X-SLSMU-SITE: localhost" "http://localhost:3000/contents?type=list&contentType=post&filters_expression='title=:title'&filters_values={':title':'title'}"
 ```
 - `projection`: by default only id, createdAt and creator are returned from contents list, you can add here a list of fields that must be returned
 
