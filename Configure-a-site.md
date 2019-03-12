@@ -15,7 +15,9 @@ module.exports = {
         fields: ['contentText', 'title'], // extra fields allowed to get in body for extra informations
         creators: ['user', 'admin'], // allowed creators
         editors: ['admin'], // allowed editors
-        viewers: ['guest', 'admin'] // allowed viewers
+        viewers: ['guest', 'admin'], // allowed viewers
+        allowFilters: true, // allow filter in contents list
+        projection: 'title, contentText' // projection fields for contents list
       }
     },
     registration: true, // if it's true, enable registration
