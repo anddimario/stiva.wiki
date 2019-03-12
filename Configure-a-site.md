@@ -75,3 +75,6 @@ validation(ref, data)
 Where ref is the object key and data is body or params.
 For each contents, in definitions there's a `fields` value, an array with the fields in body that must insert in dynamo.
 For example, above there's the validation for registration, login and contents POST api
+
+## Share a table
+You can add multiple contents in one table and use filters to get the right content based on a type.
