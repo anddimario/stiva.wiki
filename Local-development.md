@@ -20,10 +20,10 @@ cd client
 npm run build
 ```
 
-### Use S3 in localhost
+### Use S3 and SES in localhost
 - install https://github.com/localstack/localstack/
 - install aws cli
-- start localstack with s3 service
+- start localstack with S3 and SES services
 - create a bucket with same name of bucket in site config, for example: aws s3 --endpoint=http://localhost:4572 mb s3://testLocalhost
 
 ### Tests
