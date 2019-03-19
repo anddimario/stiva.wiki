@@ -103,7 +103,7 @@ For example, above there's the validation for registration, login and contents P
 ## Share a table
 You can add multiple contents in one table and use filters to get the right content based on a type.
 
-### Email templates and subjects
+## Email templates and subjects
 The email function use for each site in config the objects:
 - `emailTemplates`: a mapping from a reference (object key) and the template name in the directory (object value)
 - `emailSubjects`: a mapping from a reference (object key) and a text used for the email subject (object value
