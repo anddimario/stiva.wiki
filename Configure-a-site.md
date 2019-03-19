@@ -3,6 +3,8 @@
 ```
 module.exports = {
   localhost: {
+    fromAddress: 'noreply@example.com', // email address in from for ses emails
+    frontendUrl: 'http://localhost/', // based frontend url, used for example in email templates
     bucketName: 'testLocalhost', // bucket name used for uploads
     dbPrefix: 'localhost_', // use a prefix to have different tables based on site
     tokenSecret: 'testlocalhost', // jwt token secret
@@ -21,17 +23,39 @@ module.exports = {
       }
     },
     registration: true, // if it's true, enable registration
+    passwordRecovery: true, // if it's true, enable password recovery
+    emailTemplates: { // email templates mapping 
+      passwordRecovery: 'examplePasswordRecovery'
+    },
+    emailSubjects: { // email subjects mapping
+      passwordRecovery: 'Recovery your password'
+    },
     validators: { // validators used for request validation
       'login': {
         properties: {
           email: { format: 'email' }
-        }
+        },
+        required: ['email']
+      },
+      'recoveryToken': {
+        properties: {
+          email: { format: 'email' }
+        },
+        required: ['email']
+      },
+      'passwordRecovery': {
+        properties: {
+          token: { type: 'string' },
+          password: { type: 'string' }
+        },
+        required: ['token', 'password']
       },
       'registration': {
         properties: {
           email: { format: 'email' },
           password: { type: 'string' }
-        }
+        },
+        required: ['email', 'password']
       },
       'content-add': {
         properties: {
@@ -78,3 +102,8 @@ For example, above there's the validation for registration, login and contents P
 
 ## Share a table
 You can add multiple contents in one table and use filters to get the right content based on a type.
+
+### Email templates and subjects
+The email function use for each site in config the objects:
+- `emailTemplates`: a mapping from a reference (object key) and the template name in the directory (object value)
+- `emailSubjects`: a mapping from a reference (object key) and a text used for the email subject (object value
