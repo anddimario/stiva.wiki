@@ -1,4 +1,4 @@
-### Run be on localhost
+### Run on localhost
 ```
 npm i
 cp sites.example.js sites.js
