@@ -6,20 +6,6 @@ node script/initSite
 npm run dev
 ```
 
-### Run fe on localhost
-```
-cd staticSites/basic
-npm i
-npm run dev
-```
-
-### Build fe
-This command build in `dist/`
-```
-cd client
-npm run build
-```
-
 ### Use S3 and SES in localhost
 - install https://github.com/localstack/localstack/
 - install aws cli
