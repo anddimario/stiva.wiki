@@ -19,6 +19,7 @@ export AWS_REGION=localhost
 export DB_PREFIX='localhost_'
 export SITE='localhost'
 export DYNAMO_OPTIONS='{"endpoint":"http://localhost:8000"}'
+export SES_OPTIONS='{}'
 export SITE_HEADER=X-SLSMU-SITE
 sls dynamodb start &
 npm run test
