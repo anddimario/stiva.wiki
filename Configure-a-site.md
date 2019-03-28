@@ -11,6 +11,10 @@ module.exports = {
     users: { // extra fields allowed for user informations
       fields: ['fullname']
     },
+    uploadsPermissions: {
+      creators: ['user', 'admin'], // allowed creators
+      viewers: ['user', 'admin'], // allowed viewers
+    },
     contents: { // contents informations
       post: { // content type
         table: 'contents', // table name in dynamo
