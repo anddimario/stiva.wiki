@@ -26,6 +26,11 @@ module.exports = {
         projection: ', title, contentText' // projection fields for contents list
       }
     },
+    transaction: true, // if it's true, enable transaction endpoint for contents
+    availableTransaction: { // allowed transactions
+      // 'table': {condition: '..', update: ''}
+      'contents': { condition: 'title = :title', update: 'SET contentText = :contentText' }
+    },
     registration: true, // if it's true, enable registration
     passwordRecovery: true, // if it's true, enable password recovery
     emailTemplates: { // email templates mapping 
@@ -114,4 +119,25 @@ You can add multiple contents in one table and use filters to get the right cont
 ## Email templates and subjects
 The email function use for each site in config the objects:
 - `emailTemplates`: a mapping from a reference (object key) and the template name in the directory (object value)
-- `emailSubjects`: a mapping from a reference (object key) and a text used for the email subject (object value
+- `emailSubjects`: a mapping from a reference (object key) and a text used for the email subject (object value)
+
+### Transaction
+Transaction endpoint `/contents` use DynamoDB write transactions. You must activate it on site's configuration (`transaction: true`) and then define transaction rules, in `availableTransaction`, for example:
+```
+  availableTransaction: {
+    // 'table': {condition: '..', update: ''}
+    'contents': { condition: 'title = :title', update: 'SET contentText = :contentText' }
+  },
+```
+`availableTransaction` is an object that use `condition` and `update` to limit the api usage. The payload in POST request is something like:
+```
+{
+  "type": "transaction",
+  "items": {
+    "contents": {
+      "id": {"S":"128300c0-7340-4286-a72c-44dd770642b3"},
+      "values": {":title":{"S":"nuovo formd"},":contentText":{"S":"aggiornato"}}
+    }
+  }
+}
+```
